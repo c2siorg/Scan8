@@ -15,11 +15,10 @@ spec:
     spec:
       containers:
       - name: redis
-        image: redis
+        image: redis:7.2-alpine
         resources:
           limits:
             memory: "128Mi"
             cpu: "500m"
         ports:
         - containerPort: 6379
-        
