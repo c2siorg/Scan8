@@ -72,9 +72,9 @@ def scan(filePath):
     	result_list.append(result[1])
     	runningScans.update_one({"_id": id}, {"$set": {'result.Virus_name': result_list }})
     	
-    filename = id+"_"+name+"_"+".json"
+    filename = id+"_"+name+".json"
     filename = resultsPath+"/"+filename
-    with open(filename, "a+") as file:
+    with open(filename, "w") as file:
         json.dump(result, file, indent=4)
     
     runningScans.update_one({"_id": id}, {'$inc': {'files.completed': 1}})
